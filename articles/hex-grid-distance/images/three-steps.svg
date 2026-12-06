@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 462 253" role="img" aria-labelledby="title desc">
+<title id="title">轴坐标网格中的三步路线</title>
+<desc id="desc">从 (0,0) 出发，沿右上方向走两次，再向右走一次，到达 (3,-2)。</desc>
+<rect width="462" height="253" fill="#fafbf8"/>
+<polygon points="86.00,25.00 121.51,45.50 121.51,86.50 86.00,107.00 50.49,86.50 50.49,45.50" fill="#ffffff" stroke="#7d9084" stroke-width="1.3"/>
+<polygon points="157.01,25.00 192.52,45.50 192.52,86.50 157.01,107.00 121.51,86.50 121.51,45.50" fill="#d7ebdf" stroke="#7d9084" stroke-width="1.3"/>
+<polygon points="228.03,25.00 263.54,45.50 263.54,86.50 228.03,107.00 192.52,86.50 192.52,45.50" fill="#d7ebdf" stroke="#7d9084" stroke-width="1.3"/>
+<polygon points="299.04,25.00 334.55,45.50 334.55,86.50 299.04,107.00 263.54,86.50 263.54,45.50" fill="#ffffff" stroke="#7d9084" stroke-width="1.3"/>
+<polygon points="370.06,25.00 405.56,45.50 405.56,86.50 370.06,107.00 334.55,86.50 334.55,45.50" fill="#ffffff" stroke="#7d9084" stroke-width="1.3"/>
+<polygon points="50.49,86.50 86.00,107.00 86.00,148.00 50.49,168.50 14.99,148.00 14.99,107.00" fill="#ffffff" stroke="#7d9084" stroke-width="1.3"/>
+<polygon points="121.51,86.50 157.01,107.00 157.01,148.00 121.51,168.50 86.00,148.00 86.00,107.00" fill="#d7ebdf" stroke="#7d9084" stroke-width="1.3"/>
+<polygon points="192.52,86.50 228.03,107.00 228.03,148.00 192.52,168.50 157.01,148.00 157.01,107.00" fill="#ffffff" stroke="#7d9084" stroke-width="1.3"/>
+<polygon points="263.54,86.50 299.04,107.00 299.04,148.00 263.54,168.50 228.03,148.00 228.03,107.00" fill="#ffffff" stroke="#7d9084" stroke-width="1.3"/>
+<polygon points="334.55,86.50 370.06,107.00 370.06,148.00 334.55,168.50 299.04,148.00 299.04,107.00" fill="#ffffff" stroke="#7d9084" stroke-width="1.3"/>
+<polygon points="405.56,86.50 441.07,107.00 441.07,148.00 405.56,168.50 370.06,148.00 370.06,107.00" fill="#ffffff" stroke="#7d9084" stroke-width="1.3"/>
+<polygon points="86.00,148.00 121.51,168.50 121.51,209.50 86.00,230.00 50.49,209.50 50.49,168.50" fill="#d7ebdf" stroke="#7d9084" stroke-width="1.3"/>
+<polygon points="157.01,148.00 192.52,168.50 192.52,209.50 157.01,230.00 121.51,209.50 121.51,168.50" fill="#ffffff" stroke="#7d9084" stroke-width="1.3"/>
+<polygon points="228.03,148.00 263.54,168.50 263.54,209.50 228.03,230.00 192.52,209.50 192.52,168.50" fill="#ffffff" stroke="#7d9084" stroke-width="1.3"/>
+<polygon points="299.04,148.00 334.55,168.50 334.55,209.50 299.04,230.00 263.54,209.50 263.54,168.50" fill="#ffffff" stroke="#7d9084" stroke-width="1.3"/>
+<polygon points="370.06,148.00 405.56,168.50 405.56,209.50 370.06,230.00 334.55,209.50 334.55,168.50" fill="#ffffff" stroke="#7d9084" stroke-width="1.3"/>
+<polyline points="86.00,179.00 121.51,117.50 157.01,56.00 228.03,56.00" fill="none" stroke="#236044" stroke-width="4" stroke-linejoin="round"/>
+<text x="86.00" y="71.00" fill="#21372c" text-anchor="middle" font-family="monospace" font-size="15">(1,-2)</text>
+<circle cx="157.01" cy="56.00" r="9" fill="#20543d"/><text x="157.01" y="60.00" text-anchor="middle" font-family="sans-serif" font-size="12" fill="white">2</text>
+<text x="157.01" y="82.00" fill="#21372c" text-anchor="middle" font-family="monospace" font-size="15">(2,-2)</text>
+<circle cx="228.03" cy="56.00" r="9" fill="#20543d"/><text x="228.03" y="60.00" text-anchor="middle" font-family="sans-serif" font-size="12" fill="white">3</text>
+<text x="228.03" y="82.00" fill="#21372c" text-anchor="middle" font-family="monospace" font-size="15">(3,-2)</text>
+<text x="299.04" y="71.00" fill="#21372c" text-anchor="middle" font-family="monospace" font-size="15">(4,-2)</text>
+<text x="370.06" y="71.00" fill="#21372c" text-anchor="middle" font-family="monospace" font-size="15">(5,-2)</text>
+<text x="50.49" y="132.50" fill="#21372c" text-anchor="middle" font-family="monospace" font-size="15">(0,-1)</text>
+<circle cx="121.51" cy="117.50" r="9" fill="#20543d"/><text x="121.51" y="121.50" text-anchor="middle" font-family="sans-serif" font-size="12" fill="white">1</text>
+<text x="121.51" y="143.50" fill="#21372c" text-anchor="middle" font-family="monospace" font-size="15">(1,-1)</text>
+<text x="192.52" y="132.50" fill="#21372c" text-anchor="middle" font-family="monospace" font-size="15">(2,-1)</text>
+<text x="263.54" y="132.50" fill="#21372c" text-anchor="middle" font-family="monospace" font-size="15">(3,-1)</text>
+<text x="334.55" y="132.50" fill="#21372c" text-anchor="middle" font-family="monospace" font-size="15">(4,-1)</text>
+<text x="405.56" y="132.50" fill="#21372c" text-anchor="middle" font-family="monospace" font-size="15">(5,-1)</text>
+<circle cx="86.00" cy="179.00" r="9" fill="#20543d"/><text x="86.00" y="183.00" text-anchor="middle" font-family="sans-serif" font-size="12" fill="white">0</text>
+<text x="86.00" y="205.00" fill="#21372c" text-anchor="middle" font-family="monospace" font-size="15">(0,0)</text>
+<text x="157.01" y="194.00" fill="#21372c" text-anchor="middle" font-family="monospace" font-size="15">(1,0)</text>
+<text x="228.03" y="194.00" fill="#21372c" text-anchor="middle" font-family="monospace" font-size="15">(2,0)</text>
+<text x="299.04" y="194.00" fill="#21372c" text-anchor="middle" font-family="monospace" font-size="15">(3,0)</text>
+<text x="370.06" y="194.00" fill="#21372c" text-anchor="middle" font-family="monospace" font-size="15">(4,0)</text>
+</svg>
