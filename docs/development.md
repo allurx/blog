@@ -1,5 +1,7 @@
 # 开发指南
 
+类型检查通过 npm 别名直接调用 TypeScript 7 编译器。ESLint 的类型分析仍依赖 TypeScript 6 的 JavaScript API，升级时分别核对编译器和 typescript-eslint 的支持范围。
+
 本指南面向修改网站实现的维护者，说明构建边界、源码入口和验证方法。文章内容遵循[写作指南](writing.md)，本地启动见 [README](../README.md#本地运行)，以下命令均在仓库根目录执行。
 
 ## 工具与检查基线
