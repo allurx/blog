@@ -1,7 +1,7 @@
 ---
 title: "Spring Security 5.2 的 JWT 资源服务器流程"
 date: 2020-04-04
-updated: 2026-10-03
+updated: 2026-12-12
 tags:
   - Spring
   - Spring-Security
@@ -15,7 +15,9 @@ domain: Spring
 
 下面用同一个本地接口对比有效令牌、被篡改令牌和过期令牌，再沿过滤器、提供者与解码器追踪这些结果怎样产生。
 
-源码与配置以 **Spring Boot 2.2.6.RELEASE / Spring Security 5.2.2.RELEASE** 的 Servlet JWT 路径为准。完整例子采用 **Eclipse Temurin JDK 11.0.32.1+1、Maven 3.10.0**，本地测试签发使用 **Node.js 24.19.0 LTS** 标准库。JDK 11 位于该 Boot 版本的 Java 8—13 兼容范围内。[Boot 运行要求](https://docs.spring.io/spring-boot/docs/2.2.6.RELEASE/reference/html/getting-started.html#getting-started-system-requirements)
+本文分析 **Spring Boot 2.2.6.RELEASE / Spring Security 5.2.2.RELEASE** 的 Servlet JWT 认证流程。资源服务器使用 **Eclipse Temurin JDK 11.0.32.1+1、Maven 3.10.0**，本地测试脚本用 **Node.js 24.19.0 LTS** 标准库签发令牌。JDK 11 在 [Spring Boot 2.2.6 支持的 Java 8—13 范围](https://docs.spring.io/spring-boot/docs/2.2.6.RELEASE/reference/html/getting-started.html#getting-started-system-requirements)内。
+
+本地签发脚本和公钥配置只用于复现 5.2.2 源码中的令牌验证过程，不可直接用于生产。新项目请参阅 Spring Security 当前的 [JWT 资源服务器指南](https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html)，根据实际授权服务器和目标 API 确定签发者与受众校验规则。
 
 ## 先把签发端与资源服务器分开
 

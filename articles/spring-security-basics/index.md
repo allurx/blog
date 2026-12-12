@@ -1,7 +1,7 @@
 ---
 title: "Spring Security 5.1 的基本概念与默认过滤链"
 date: 2019-06-02
-updated: 2026-10-03
+updated: 2026-12-12
 tags:
   - Spring
   - Spring-Security
@@ -13,7 +13,9 @@ domain: Spring
 
 从这次交互出发，可以认识几个贯穿过滤链的对象：`Authentication` 描述当前身份，`SecurityContext` 保存这份认证信息，过滤器则负责在请求的不同阶段读取、更新和检查它们。
 
-本文固定分析 **Spring Boot 2.1.5.RELEASE / Spring Security 5.1.5.RELEASE** 的 Servlet 表单链，使用 **Eclipse Temurin JDK 11.0.32.1+1、Apache Maven 3.10.0**。JDK 11 位于 Boot 2.1.5 声明的 Java 8—11 兼容范围；下文的配置方式和源码结论均限定于该组合。[该版本运行要求](https://docs.spring.io/spring-boot/docs/2.1.5.RELEASE/reference/html/getting-started-system-requirements.html)
+本文分析 **Spring Boot 2.1.5.RELEASE / Spring Security 5.1.5.RELEASE** 的 Servlet 表单登录过滤链，使用 **Eclipse Temurin JDK 11.0.32.1+1、Apache Maven 3.10.0**。JDK 11 在 [Spring Boot 2.1.5 支持的 Java 8—11 范围](https://docs.spring.io/spring-boot/docs/2.1.5.RELEASE/reference/html/getting-started-system-requirements.html)内。
+
+随文示例保留默认用户和登录页，只用于复现 5.1.5 源码中的默认过滤链。请勿直接沿用示例配置管理生产账号。新项目请参阅 Spring Security 当前的[表单登录指南](https://docs.spring.io/spring-security/reference/servlet/authentication/passwords/form.html)。
 
 ## 从一个受保护的首页开始
 

@@ -1,7 +1,7 @@
 ---
 title: "Spring Security 5.2 的 OAuth 2.0 登录流程"
 date: 2020-03-29
-updated: 2026-10-03
+updated: 2026-12-12
 tags:
   - Spring
   - Spring-Security
@@ -15,7 +15,9 @@ domain: Spring
 
 本文沿着这一次往返看 Spring Security 怎样连接请求、回调和认证结果。这样遇到“回来了却没登录”时，就能判断失败发生在哪一段。
 
-源码与配置以 **Spring Boot 2.2.6.RELEASE / Spring Security 5.2.2.RELEASE** 的 Servlet 授权码登录为准。复现基线为 **Eclipse Temurin JDK 11.0.32.1+1、Maven 3.10.0**，JDK 11 位于该 Boot 版本声明的 Java 8—13 兼容范围内。[该版本运行要求](https://docs.spring.io/spring-boot/docs/2.2.6.RELEASE/reference/html/getting-started.html#getting-started-system-requirements)
+本文分析 **Spring Boot 2.2.6.RELEASE / Spring Security 5.2.2.RELEASE** 的 Servlet 授权码登录流程。复现环境为 **Eclipse Temurin JDK 11.0.32.1+1、Maven 3.10.0**。JDK 11 在 [Spring Boot 2.2.6 支持的 Java 8—13 范围](https://docs.spring.io/spring-boot/docs/2.2.6.RELEASE/reference/html/getting-started.html#getting-started-system-requirements)内。
+
+随文示例只用于对照 5.2.2 的源码跟踪 GitHub 登录回调。请勿将这套旧配置直接用于生产。新项目接入第三方登录时，请参阅 Spring Security 当前的 [OAuth 2.0 登录指南](https://docs.spring.io/spring-security/reference/servlet/oauth2/login/index.html)。
 
 应先理解授权码和访问令牌的区别：OAuth 2.0 授予的是资源访问权，应用可在取得第三方资料后建立自己的身份；OpenID Connect 另有身份协议语义。[RFC 6749 授权码流程](https://www.rfc-editor.org/rfc/rfc6749.html#section-4.1)
 
