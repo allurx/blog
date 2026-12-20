@@ -11,8 +11,7 @@ export function initializePageTools(): void {
     if (!toolbox) return;
 
     const summary = toolbox.querySelector<HTMLElement>("summary");
-    const actions = toolbox.querySelector<HTMLElement>(".page-tools-actions");
-    if (!summary || !actions) throw new Error("页面工具缺少开关或操作容器");
+    if (!summary) throw new Error("页面工具缺少开关");
     const toc = document.querySelector<HTMLElement>(".toc");
     const narrow = window.matchMedia("(width < 82rem)");
     const closeToc = () => {
@@ -29,8 +28,6 @@ export function initializePageTools(): void {
     };
 
     toolbox.addEventListener("toggle", () => {
-        // 退出过渡只保留画面，已收起的链接不能继续接收焦点或点击。
-        actions.inert = !toolbox.open;
         if (!toolbox.open && closeToc()) summary.focus({ preventScroll: true });
     });
     // 仅在用户开始操作后启用过渡，桌面初始展开保持静态。
@@ -46,5 +43,4 @@ export function initializePageTools(): void {
         if (event.target instanceof Element && event.target.closest('.toc-list a[href^="#"]')) toolbox.open = false;
     });
     narrow.addEventListener("change", adaptTools);
-    actions.inert = !toolbox.open;
 }

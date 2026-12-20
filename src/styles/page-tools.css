@@ -86,6 +86,7 @@
     scrollbar-width: thin;
 }
 .page-tools:not([open]) .page-tools-actions {
+    interactivity: inert;
     pointer-events: none;
 }
 .page-tool-group {
@@ -184,7 +185,7 @@
         transform: scale(0.94);
     }
     /* 浮层不需要高度折叠；保留外部阴影，避免矩形裁切容器截断圆角周围的阴影。 */
-    @supports selector(::details-content) and (transition-behavior: allow-discrete) {
+    @supports selector(::details-content) and (transition-behavior: allow-discrete) and (interactivity: inert) {
         .page-tools::details-content {
             opacity: 0;
             transform: translateY(0.35rem);
@@ -198,6 +199,9 @@
                 opacity 140ms ease,
                 transform 180ms ease,
                 content-visibility 180ms allow-discrete;
+        }
+        .page-tools[open]:has(> summary:focus-visible)::details-content {
+            transition: none;
         }
     }
 }

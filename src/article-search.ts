@@ -13,7 +13,6 @@
 
     const domain = document.querySelector<HTMLDetailsElement>("#domain-filter");
     const domainSummary = domain?.querySelector("summary");
-    const domainPanel = domain?.querySelector<HTMLElement>(".domain-options");
     const domainSelection = document.querySelector<HTMLElement>("#domain-selection");
     const domainOptions = [...filters.querySelectorAll<HTMLInputElement>('input[name="domain"]')];
     const clearFilters = document.querySelector<HTMLButtonElement>("#clear-filters");
@@ -35,21 +34,6 @@
         domain.dataset["placement"] = openAbove ? "above" : "below";
         domain.style.setProperty("--domain-space", `${Math.max(0, openAbove ? above : below)}px`);
     };
-
-    // 退场动画会暂时保留可见内容；原生 open 状态关闭后立即停止内部交互。
-    const synchronizeDomainPanel = (): void => {
-        if (domainPanel) domainPanel.inert = !domain?.open;
-        fitDomainMenu();
-    };
-    for (const group of filters.querySelectorAll<HTMLDetailsElement>(".domain-group")) {
-        const choices = group.querySelector<HTMLElement>(".domain-choices");
-        if (!choices) throw new Error("领域分组缺少选项容器");
-        const synchronizeChoices = () => {
-            choices.inert = !group.open;
-        };
-        group.addEventListener("toggle", synchronizeChoices);
-        synchronizeChoices();
-    }
 
     const filterArticles = (updateUrl = true): void => {
         const query = search.value.trim();
@@ -118,16 +102,18 @@
     domain?.addEventListener("change", () => {
         filterArticles();
     });
-    domain?.addEventListener("toggle", synchronizeDomainPanel);
+    domain?.addEventListener("toggle", fitDomainMenu);
     window.addEventListener("resize", fitDomainMenu);
     window.addEventListener("scroll", fitDomainMenu, { passive: true });
     clearDomains?.addEventListener("click", () => {
         for (const option of domainOptions) option.checked = false;
         filterArticles();
     });
-    document.addEventListener("pointerdown", (event) => {
+    const dismissOutside = (event: Event): void => {
         if (domain?.open && event.target instanceof Node && !domain.contains(event.target)) domain.open = false;
-    });
+    };
+    document.addEventListener("pointerdown", dismissOutside);
+    document.addEventListener("focusin", dismissOutside);
     document.addEventListener("keydown", (event) => {
         if (event.key !== "Escape" || event.isComposing || !domain?.open) return;
         event.preventDefault();
@@ -145,7 +131,6 @@
     window.addEventListener("popstate", restoreFilters);
 
     restoreFilters();
-    synchronizeDomainPanel();
     filters.closest<HTMLElement>(".collection-toolbar")?.removeAttribute("data-pending");
     document.documentElement.removeAttribute("data-search-pending");
 })();

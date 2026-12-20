@@ -149,16 +149,19 @@
 .domain-field:has(input:checked) > summary > .icon {
     color: var(--accent);
 }
-.domain-field:not([open]) .domain-options {
+/* 退场期间只保留画面。让焦点和点击直接跟随 open，避免等待异步 toggle 事件。 */
+.domain-field:not([open]) .domain-options,
+.domain-group:not([open]) .domain-choices {
+    interactivity: inert;
     pointer-events: none;
 }
 .domain-options {
     position: absolute;
+    display: flex;
+    flex-direction: column;
     z-index: 50;
     inset: calc(100% + 0.45rem) 0 auto auto;
     width: min(26rem, calc(100vw - 2 * var(--gutter) - 2 * var(--sheet-padding)));
-    min-width: 0;
-    max-width: calc(100vw - 2 * var(--gutter));
     max-height: min(
         32rem,
         60dvh,
@@ -166,15 +169,19 @@
             var(--domain-space, 100dvh) - 0.45rem - max(0.75rem, env(safe-area-inset-top), env(safe-area-inset-bottom))
         )
     );
-    margin: 0;
-    padding: 0.4rem;
-    overflow: auto;
-    overscroll-behavior: contain;
     border: 1px solid var(--border);
     border-radius: 1rem;
     background: var(--panel);
     color: var(--color);
     box-shadow: var(--floating-shadow);
+}
+/* 清除按钮在滚动区之外，键盘移到最后一项时也能看清焦点。 */
+.domain-list {
+    padding: 0.4rem;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
     scrollbar-width: thin;
     scrollbar-color: var(--control-border) transparent;
 }
@@ -188,12 +195,9 @@
     line-height: 1.7;
 }
 .domain-actions {
-    position: sticky;
-    bottom: -0.4rem;
-    margin: 0.4rem -0.4rem -0.4rem;
+    flex: none;
     padding: 0.4rem;
     border-top: 1px solid var(--border);
-    background: var(--panel);
 }
 .domain-actions button {
     display: flex;
@@ -267,6 +271,7 @@
     border: 0;
 }
 .domain-option {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 0.7rem;
@@ -311,8 +316,15 @@
     outline: 2px solid var(--focus-ring);
     outline-offset: -2px;
 }
-.domain-option input:focus-visible {
-    outline: none;
+/* 让浏览器按整行定位键盘焦点，勾选和禁用仍由原生复选框处理。 */
+.domain-option input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
 }
 
 #clear-filters {
@@ -523,8 +535,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    @supports selector(::details-content) and (transition-behavior: allow-discrete) {
-        .domain-field::details-content {
+    @supports selector(::details-content) and (transition-behavior: allow-discrete) and (interactivity: inert) {
+        .domain-field:not([open])::details-content {
             transition: content-visibility 160ms allow-discrete;
         }
         /* 动画与层级属于弹层自身，避免祖先的透明度临时把 z-index 困在底层。 */
@@ -542,7 +554,7 @@
         }
     }
     @supports selector(::details-content) and (interpolate-size: allow-keywords) and
-        (transition-behavior: allow-discrete) {
+        (transition-behavior: allow-discrete) and (interactivity: inert) {
         .domain-group {
             interpolate-size: allow-keywords;
         }
@@ -558,6 +570,10 @@
         .domain-group[open]::details-content {
             block-size: auto;
             opacity: 1;
+        }
+        /* 键盘展开后立即按 Tab 时，浏览器需要按选项的最终位置滚动。 */
+        .domain-group[open]:has(> summary:focus-visible)::details-content {
+            transition: none;
         }
     }
     .code-copy,
@@ -609,6 +625,12 @@
     }
     .domain-field > summary {
         padding-right: 1.9rem;
+    }
+}
+
+@media (width < 32rem) {
+    .domain-options {
+        width: min(26rem, 100%);
     }
 }
 

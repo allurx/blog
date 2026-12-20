@@ -56,7 +56,7 @@ function articleDomainOptions(articles: Article[]): string {
             const options = domains
                 .map((domain) => {
                     const count = counts.get(domain) ?? 0;
-                    return `<label class="domain-option"><input class="sr-only" type="checkbox" name="domain" value="${escapeHtml(domain)}"${count ? "" : " disabled"}><span class="domain-option-name">${escapeHtml(domain)}</span><span class="domain-option-count">${count}<span class="sr-only"> 篇文章</span></span>${icon("check")}</label>`;
+                    return `<label class="domain-option"><input type="checkbox" name="domain" value="${escapeHtml(domain)}"${count ? "" : " disabled"}><span class="domain-option-name">${escapeHtml(domain)}</span><span class="domain-option-count">${count}<span class="sr-only"> 篇文章</span></span>${icon("check")}</label>`;
                 })
                 .join("\n");
             return `<details class="domain-group">
@@ -87,12 +87,13 @@ export function renderHome(articles: Article[]): string {
         </div>
         <details class="domain-field" id="domain-filter">
           <summary>${icon("filter")}<span id="domain-selection">全部领域</span>${icon("chevron-down")}</summary>
-          <fieldset class="domain-options">
-            <legend class="sr-only">文章领域，可多选</legend>
-            <p class="domain-hint">可多选；数字为已发布文章数，0 篇的领域暂不可选。</p>
-            ${articleDomainOptions(articles)}
+          <div class="domain-options">
+            <div class="domain-list" role="group" aria-label="文章领域，可多选">
+              <p class="domain-hint">可多选，数字表示文章数。暂时没有文章的领域不可选。</p>
+              ${articleDomainOptions(articles)}
+            </div>
             <div class="domain-actions"><button id="clear-domains" type="button" disabled>${icon("close")}<span>清除选择</span></button></div>
-          </fieldset>
+          </div>
         </details>
       </form>
     </div>
