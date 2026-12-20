@@ -116,28 +116,30 @@ export function renderPage({ path, title, description, body, assets, active, art
   ${assets.styles.map((style) => `<link rel="stylesheet" href="${escapeHtml(style)}">`).join("\n  ")}
   <script type="module" src="${escapeHtml(assets.script)}"></script>
 </head>
-<body>
+<body id="page-top">
   <a class="skip-link" href="${article ? "#article-title" : "#main"}">跳至正文</a>
-  <header class="site-header">
-    <a class="brand" href="/" aria-label="${escapeHtml(site.title)}，${escapeHtml(site.author)} 的个人博客首页">${escapeHtml(site.title)}</a>
-    <nav class="site-nav" aria-label="主导航">${navigation}</nav>
-    <label class="theme-control" data-theme="system" data-pending>
-      <span class="sr-only">主题</span>
-      ${icon("monitor")}${icon("sun")}${icon("moon")}
-      <select id="theme-select" title="主题：跟随系统">
-        <button type="button">
-          ${icon("monitor")}${icon("sun")}${icon("moon")}
-          <selectedcontent></selectedcontent>
-          ${icon("chevron-down")}
-        </button>
-        <option value="system">跟随系统</option>
-        <option value="light">浅色</option>
-        <option value="dark">深色</option>
-      </select>
-      ${icon("chevron-down")}
-    </label>
-  </header>
-  ${body}
+  <div class="page-panel">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="${escapeHtml(site.title)}，${escapeHtml(site.author)} 的个人博客首页">${escapeHtml(site.title)}</a>
+      <nav class="site-nav" aria-label="主导航">${navigation}</nav>
+      <label class="theme-control" data-theme="system" data-pending>
+        <span class="sr-only">主题</span>
+        ${icon("monitor")}${icon("sun")}${icon("moon")}
+        <select id="theme-select" title="主题：跟随系统">
+          <button type="button">
+            ${icon("monitor")}${icon("sun")}${icon("moon")}
+            <selectedcontent></selectedcontent>
+            ${icon("chevron-down")}
+          </button>
+          <option value="system">跟随系统</option>
+          <option value="light">浅色</option>
+          <option value="dark">深色</option>
+        </select>
+        ${icon("chevron-down")}
+      </label>
+    </header>
+    ${body}
+  </div>
   <p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
   <footer class="site-footer">
     <p class="site-credits">© ${escapeHtml(site.author)} <span aria-hidden="true">·</span> <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">文章 CC BY-NC-SA 4.0</a> <span aria-hidden="true">·</span> <a href="/LICENSE.txt">源码 Apache-2.0</a></p>

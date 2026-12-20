@@ -87,12 +87,10 @@ export function renderArticle(article: Article): string {
         "page-end",
     ]);
 
-    return `<main id="main" class="article-page page-with-tools${rendered.toc.length ? "" : " without-toc"}">
-  <aside class="article-navigation" aria-label="阅读导航">
-    ${articleToc(rendered.toc)}
-  </aside>
-  <article class="page-panel" aria-labelledby="article-title">
-    <header class="article-header" id="page-top">
+    return `<main id="main" class="article-page page-with-tools">
+  ${articleToc(rendered.toc)}
+  <article aria-labelledby="article-title">
+    <header class="article-header">
       <h1 id="article-title">${escapeHtml(article.title)}</h1>
       <div class="article-meta"><span class="article-domain">${escapeHtml(article.domain)}</span>${articleDates(article)}</div>
       ${articleTags(article)}

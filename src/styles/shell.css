@@ -3,36 +3,37 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-/* 导航与页面自然滚动；列表和归档共用内容表面，详情自行组织正文面板与外置目录。 */
-.site-header,
-.site-footer,
-.index-page,
-.article-page,
-.text-page {
+/* 页头和正文共用外框与对齐线，保留自然滚动和弹层所需的溢出空间。 */
+.page-panel,
+.site-footer {
     width: calc(100% - 2 * var(--gutter));
     max-width: var(--page-width);
     margin-inline: auto;
 }
 
+.page-panel {
+    margin-top: max(1rem, env(safe-area-inset-top));
+    padding-inline: var(--sheet-padding);
+    border: 1px solid var(--border);
+    border-radius: 1.5rem;
+    background: var(--panel);
+    box-shadow: var(--panel-shadow);
+}
+.page-panel > main {
+    padding-block: clamp(1.25rem, 2.5vw, 2rem) var(--sheet-padding);
+}
 .site-header {
     display: flex;
     align-items: center;
-    gap: 1.5rem;
-    height: var(--header-height);
-    margin-top: var(--header-top);
-    padding-inline: clamp(1rem, 2.5vw, 2rem);
-    border: 1px solid var(--border);
-    border-radius: 1.25rem;
-    background: var(--glass);
-    box-shadow: 0 8px 32px #253b6908;
-    backdrop-filter: blur(20px);
+    gap: 2rem;
+    min-height: 4.75rem;
+    border-bottom: 1px solid var(--border);
 }
 
 .brand {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    margin-right: auto;
     color: var(--color);
     font-family: Georgia, "Times New Roman", serif;
     font-size: 1.8rem;
@@ -57,17 +58,18 @@
 
 .site-nav {
     display: flex;
-    align-items: center;
-    gap: 0.4rem;
+    align-self: stretch;
+    gap: 1rem;
+    margin-right: auto;
 }
 .site-nav a {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
     min-height: 40px;
-    padding: 0.5rem 0.85rem;
-    border-radius: 0.75rem;
+    padding: 0.5rem 0.6rem;
     color: var(--muted);
     font-size: 0.875rem;
     text-decoration: none;
@@ -76,27 +78,21 @@
     width: 1rem;
     height: 1rem;
 }
-.site-nav a:hover {
-    background: var(--surface);
-    color: var(--color);
-}
+.site-nav a:hover,
 .site-nav a[aria-current] {
-    background: var(--accent-soft);
     color: var(--accent);
 }
-
-.index-page,
-.article-page,
-.text-page {
-    margin-top: 2rem;
+.site-nav a:focus-visible {
+    outline-offset: -4px;
+    border-radius: 0.75rem;
 }
-.index-page,
-.text-page {
-    padding: var(--sheet-padding);
-    border: 1px solid var(--border);
-    border-radius: 1.65rem;
-    background: var(--panel);
-    box-shadow: var(--panel-shadow);
+.site-nav a[aria-current]::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0.4rem;
+    bottom: -1px;
+    border-bottom: 3px solid currentColor;
+    border-radius: 3px;
 }
 .site-footer {
     display: flex;
@@ -140,25 +136,23 @@
 @media (width < 40rem) {
     :root {
         --gutter: 0px;
-        --header-top: env(safe-area-inset-top);
     }
-    .site-header,
-    .index-page,
-    .article-page > .page-panel,
-    .text-page {
+    .page-panel {
+        margin-top: env(safe-area-inset-top);
         border-inline: 0;
         border-radius: 0;
     }
     .site-header {
         gap: 0.5rem;
-        padding-inline: 0.85rem;
-        border-radius: 0;
+        min-height: 4rem;
     }
     .brand {
+        margin-right: auto;
         font-size: 1.55rem;
     }
     .site-nav {
-        gap: 0.1rem;
+        margin-right: 0;
+        gap: 0;
     }
     .site-nav a {
         min-height: 44px;
@@ -167,15 +161,6 @@
     }
     .site-nav .icon {
         display: none;
-    }
-    .index-page,
-    .article-page,
-    .text-page {
-        margin-top: 1rem;
-    }
-    .index-page,
-    .text-page {
-        border-radius: 0;
     }
     .site-footer {
         justify-content: center;
@@ -197,9 +182,7 @@
     .site-footer nav {
         display: none;
     }
-    .article-page,
-    .index-page,
-    .text-page {
+    .page-panel {
         width: 100%;
         max-width: none;
         margin: 0;
@@ -207,5 +190,8 @@
         border: 0;
         border-radius: 0;
         box-shadow: none;
+    }
+    .page-panel > main {
+        padding: 0;
     }
 }

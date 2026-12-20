@@ -3,23 +3,6 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-/* 正文保留自然文档滚动，目录与工具使用同一语义结构适配可用空间。 */
-.article-page {
-    --article-padding: clamp(1.25rem, 3vw, 2.5rem);
-    display: grid;
-    grid-template-areas: "toc" "article";
-    gap: 1rem;
-    align-items: start;
-}
-.article-page > article {
-    grid-area: article;
-    min-width: 0;
-    padding: var(--article-padding);
-    border: 1px solid var(--border);
-    border-radius: 1.35rem;
-    background: var(--panel);
-    box-shadow: var(--panel-shadow);
-}
 .article-header {
     margin-bottom: 1.75rem;
     padding-bottom: 1.5rem;
@@ -53,9 +36,6 @@
     background: var(--accent-soft);
     color: var(--accent);
 }
-.article-page .prose {
-    min-width: 0;
-}
 .article-tags {
     display: flex;
     flex-wrap: wrap;
@@ -72,23 +52,8 @@
     font-size: 0.75rem;
     overflow-wrap: anywhere;
 }
-.without-toc {
-    grid-template-areas: "article";
-}
-
-@supports selector(:popover-open) {
-    .article-page {
-        grid-template-areas: "article";
-    }
-}
 
 @media (width < 40rem) {
-    .article-page {
-        --article-padding: 1.25rem;
-    }
-    .article-page > article {
-        border-radius: 0;
-    }
     .article-header {
         margin-bottom: 1.5rem;
         padding-bottom: 1.25rem;
@@ -99,18 +64,6 @@
 }
 
 @media print {
-    .article-page {
-        display: block;
-    }
-    .article-page > article,
-    .article-page.without-toc > article {
-        max-width: none;
-        padding: 0;
-        border: 0;
-        border-radius: 0;
-        background: none;
-        box-shadow: none;
-    }
     .article-header {
         margin-bottom: 1.5rem;
     }

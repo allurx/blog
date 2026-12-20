@@ -6,7 +6,6 @@
 /* 冷暖光晕、内容表面与控件共用一套层次；文字区域始终保持足够对比。 */
 :root {
     --panel: #ffffff;
-    --glass: #ffffffde;
     --field-bg: #f4f6fb;
     --toc-bg: #eaf0fb;
     --surface: #f0f3fa;
@@ -34,8 +33,6 @@
     --page-width: 70rem;
     --gutter: clamp(1rem, 3vw, 2.5rem);
     --sheet-padding: clamp(1.25rem, 4vw, 3rem);
-    --header-height: 4.5rem;
-    --header-top: max(1rem, env(safe-area-inset-top));
     --anchor-offset: 2rem;
     --control-radius: 0.8rem;
     --mono: "Cascadia Code", "SFMono-Regular", Consolas, ui-monospace, monospace;
@@ -44,7 +41,6 @@
 
 :root[data-theme="dark"] {
     --panel: #1a2336;
-    --glass: #1a2336e8;
     --field-bg: #222e44;
     --toc-bg: #24324b;
     --surface: #243047;
@@ -74,7 +70,6 @@
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
         --panel: #1a2336;
-        --glass: #1a2336e8;
         --field-bg: #222e44;
         --toc-bg: #24324b;
         --surface: #243047;
@@ -99,13 +94,6 @@
         --syntax-number: #ebc5a0;
         --syntax-title: #99cee6;
         --syntax-comment: #a7b6d0;
-    }
-}
-
-@media (width < 40rem) {
-    :root {
-        --header-height: 4rem;
-        --header-top: max(0.5rem, env(safe-area-inset-top));
     }
 }
 

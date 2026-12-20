@@ -71,9 +71,9 @@ function articleDomainOptions(articles: Article[]): string {
  * 首页直接提供完整文章列表；筛选与结果状态由浏览器渐进增强。
  */
 export function renderHome(articles: Article[]): string {
-    return `<main id="main" class="index-page home-page page-with-tools page-panel">
+    return `<main id="main" class="index-page home-page page-with-tools">
   <section aria-label="文章列表">
-    <header class="collection-heading" id="page-top">
+    <header class="collection-heading">
       <h1>文章</h1>
       <p id="article-count" class="collection-count" role="status" aria-live="polite" aria-atomic="true">${articles.length} 篇</p>
     </header>
@@ -131,8 +131,8 @@ export function renderArchive(articles: Article[]): string {
         })
         .join("\n");
 
-    return `<main id="main" class="index-page page-with-tools page-panel">
-  <header class="collection-heading" id="page-top">
+    return `<main id="main" class="index-page page-with-tools">
+  <header class="collection-heading">
     <h1>文章归档</h1>
     <p class="collection-count">${articles.length} 篇</p>
   </header>
