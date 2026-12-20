@@ -23,8 +23,9 @@ function decodeAttribute(value: string): string {
     });
 }
 
-function htmlReferences(html: string): HtmlReferences {
+function htmlReferences(html: string, path: string, errors: string[]): HtmlReferences {
     const anchors = new Set<string>();
+    const namedAnchors = new Set<string>();
     const links: HtmlReferences["links"] = [];
 
     // 生成器输出带引号的属性；逐个读取属性，避免把 title 或代码文本误作链接。
@@ -34,12 +35,17 @@ function htmlReferences(html: string): HtmlReferences {
         )) {
             const name = (attribute[1] ?? "").toLowerCase();
             const value = decodeAttribute(attribute[2] ?? attribute[3] ?? attribute[4] ?? "");
-            if (name === "id" || (name === "name" && tag[1]?.toLowerCase() === "a")) anchors.add(value);
+            if (name === "id") {
+                if (anchors.has(value)) errors.push(`${path} 中的 id 重复：${value}`);
+                anchors.add(value);
+            }
+            if (name === "name" && tag[1]?.toLowerCase() === "a") namedAnchors.add(value);
             if (name === "href" || name === "src") links.push({ attribute: name, value });
         }
     }
 
-    return { anchors, links };
+    // 兼容同一个链接用 id 和 name 声明相同锚点的写法。
+    return { anchors: anchors.union(namedAnchors), links };
 }
 
 /**
@@ -64,7 +70,7 @@ export function checkLocalLinks(
         pathsByCase.set(path.toLowerCase(), path);
     }
     for (const [path, html] of documents) {
-        if (path.endsWith(".html")) pages.set(path, htmlReferences(html));
+        if (path.endsWith(".html")) pages.set(path, htmlReferences(html, path, errors));
     }
 
     for (const [source, { links }] of pages) {

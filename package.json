@@ -15,8 +15,9 @@
         "lint": "eslint . --max-warnings 0",
         "type-check": "tsc -b --noEmit",
         "check": "npm run format:check && npm run lint && npm run type-check",
+        "test": "node --test scripts/*.test.ts",
         "build": "node scripts/build.ts",
-        "verify": "npm run check && npm run build",
+        "verify": "npm run check && npm test && npm run build",
         "preview": "wrangler dev",
         "deploy": "wrangler deploy"
     },

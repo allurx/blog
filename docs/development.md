@@ -24,7 +24,7 @@
 | 文章包读取、附件与排序         | [scripts/content/read.ts](../scripts/content/read.ts)                                                                                                             |
 | 领域分组与细分名称             | [scripts/content/domains.ts](../scripts/content/domains.ts)；列表模板按实际文章计数，未列入分组的领域仍可筛选                                                     |
 | Markdown 文本与摘要            | [scripts/markdown/text.ts](../scripts/markdown/text.ts)                                                                                                           |
-| Markdown、目录、公式与代码高亮 | [scripts/markdown/render.ts](../scripts/markdown/render.ts)、[highlight.ts](../scripts/markdown/highlight.ts)                                                     |
+| Markdown、目录、公式与代码高亮 | [scripts/markdown/render.ts](../scripts/markdown/render.ts)、[math.ts](../scripts/markdown/math.ts)、[highlight.ts](../scripts/markdown/highlight.ts)             |
 | HTML 转义与原始标签处理        | [scripts/markdown/html.ts](../scripts/markdown/html.ts)                                                                                                           |
 | 页面装配、RSS 与 sitemap       | [scripts/pages.ts](../scripts/pages.ts)                                                                                                                           |
 | 页面壳、文章与列表模板         | [scripts/templates/](../scripts/templates/)；`shell.ts` 生成元信息和 JSON-LD，品牌、作者和站点地址来自 [site.config.ts](../site.config.ts)                        |
@@ -67,7 +67,7 @@ npm run verify
 npm run preview
 ```
 
-`check` 执行格式、lint 和类型检查，`build` 生成静态站点并校验文章目录、元数据、本地链接、锚点及资源路径；`verify` 依次执行两者，完成本地与 CI 的完整门禁。GitHub Actions 使用相同命令和 [.node-version](../.node-version) 指定的 Node.js；部署阶段直接使用本次验证产物。完整命令以 [package.json](../package.json) 为准。
+`verify` 依次执行静态检查、[内容契约测试](../scripts/content.test.ts)和静态站点构建。可用 `npm test` 单独运行测试。构建校验文章目录、元数据、本地链接、锚点及资源路径。GitHub Actions 使用相同命令和 [.node-version](../.node-version) 指定的 Node.js，部署阶段直接使用本次验证产物。完整命令以 [package.json](../package.json) 为准。
 
 `preview` 使用 Workers 本地环境，在 `http://127.0.0.1:4173` 提供 `dist/` 中的页面。并行预览其他工程时，可用 `npm run preview -- --port 4175` 覆盖端口。按本次修改检查页面内容、静态路由、响应头以及资源是否正常加载。
 

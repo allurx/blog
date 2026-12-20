@@ -3,12 +3,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Marked } from "marked";
-import type { MarkedToken, Token } from "marked";
+import { Marked, type MarkedToken, type Token } from "marked";
 import { escapeHtml, safeRawHtml } from "./html.ts";
+import { mathExtension } from "./math.ts";
 
 function tokenText(input: Token): string {
-    // 目录保留标题中的公式文本，避免行内公式扩展使标题与锚点缺字。
+    // 目录和摘要保留公式内容，省略 Markdown 分隔符。
     if (input.type === "inlineMath" && "text" in input) return String(input["text"]);
 
     const token = input as MarkedToken;
@@ -43,7 +43,7 @@ export function plainText(tokens: Token[]): string {
  * 摘要来自开篇段落或列表，按 Unicode 码点截取，不拆开代理对。
  */
 export function summarizeMarkdown(markdown: string): string {
-    const opening = new Marked()
+    const opening = new Marked({ gfm: true }, mathExtension)
         .lexer(markdown)
         .find((token) => ["paragraph", "list", "blockquote"].includes(token.type));
     const text = opening ? plainText([opening]) : "";
