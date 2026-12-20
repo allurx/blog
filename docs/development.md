@@ -1,10 +1,10 @@
 # 开发指南
 
-类型检查通过 npm 别名直接调用 TypeScript 7 编译器。ESLint 的类型分析仍依赖 TypeScript 6 的 JavaScript API，升级时分别核对编译器和 typescript-eslint 的支持范围。
-
 本指南面向修改网站实现的维护者，说明构建边界、源码入口和验证方法。文章内容遵循[写作指南](writing.md)，本地启动见 [README](../README.md#本地运行)，以下命令均在仓库根目录执行。
 
 ## 工具与检查基线
+
+类型检查通过 npm 别名直接调用 TypeScript 7 编译器。ESLint 的类型分析仍依赖 TypeScript 6 的 JavaScript API，升级时分别核对编译器和 typescript-eslint 的支持范围。
 
 使用 [.node-version](../.node-version) 指定的 Node.js 完整版本及 `npm ci` 安装锁定依赖。[JS Config](https://github.com/allurx/allurx-build/tree/main/js-config) 提供 Prettier、ESLint、TypeScript、Vite 配置；[package.json](../package.json) 直接声明配置包、开发工具和内容处理依赖的精确版本。文件检查范围由 [ESLint 配置](../eslint.config.ts) 和 [TypeScript 配置](../tsconfig.json) 维护，文章构建与站点专有设置仍留在本工程。
 
@@ -69,7 +69,7 @@ npm run preview
 
 `verify` 依次执行静态检查、[内容契约测试](../scripts/content.test.ts)和静态站点构建。可用 `npm test` 单独运行测试。构建校验文章目录、元数据、本地链接、锚点及资源路径。GitHub Actions 使用相同命令和 [.node-version](../.node-version) 指定的 Node.js，部署阶段直接使用本次验证产物。完整命令以 [package.json](../package.json) 为准。
 
-`preview` 使用 Workers 本地环境，在 `http://127.0.0.1:4173` 提供 `dist/` 中的页面。并行预览其他工程时，可用 `npm run preview -- --port 4175` 覆盖端口。按本次修改检查页面内容、静态路由、响应头以及资源是否正常加载。
+`preview` 使用 Workers 本地环境，在 `http://127.0.0.1:4173` 提供 `dist/` 中的页面。并行预览其他工程时，可用 `npm run preview "--" --port 4175` 覆盖端口。按本次修改检查页面内容、静态路由、响应头以及资源是否正常加载。
 
 构建通过不能代替浏览器验证。根据受影响的功能，检查以下完整操作链：
 

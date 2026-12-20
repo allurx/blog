@@ -23,12 +23,19 @@
 
 ## 手动发布
 
-先按 [README](../README.md#本地运行) 准备运行环境与依赖，并完成具备相应权限的 Cloudflare 登录；使用 token 时，在当前进程设置 `CLOUDFLARE_ACCOUNT_ID` 和 `CLOUDFLARE_API_TOKEN`。在仓库根目录依次执行：
+先按 [README](../README.md#本地运行) 准备运行环境与依赖。在仓库根目录验证并预演。保留 `"--"` 的引号，避免部分 PowerShell 脚本入口吞掉分隔符，导致 Wrangler 收不到 `--dry-run`。
 
 ```sh
 npm run verify
-npm run deploy -- --dry-run
+npm run deploy "--" --dry-run
+```
+
+确认 Wrangler 输出明确标记了 `--dry-run`。预演只检查本地配置与产物，无法确认账户权限。正式发布前，使用具备相应权限的账户登录 Cloudflare，或在当前进程设置 `CLOUDFLARE_ACCOUNT_ID` 和 `CLOUDFLARE_API_TOKEN`。
+
+`deploy` 只上传现有 `dist/`。确认源码和产物对应已验证且获准发布的版本后，单独执行以下命令。如果源码有变，先重新验证和预演。
+
+```sh
 npm run deploy
 ```
 
-`verify` 检查并生成产物，`deploy` 只上传现有 `dist/`。执行前确认当前源码和产物对应本次已核验、获准发布的版本；两步之间修改源码后必须重新验证。dry-run 只检查本地配置与产物，不能证明账户权限或线上部署成功。完成后同样核对对应部署和公开页面。
+完成后同样核对对应部署和公开页面。
