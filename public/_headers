@@ -4,6 +4,16 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
+# TypeScript 源码和 Nunjucks 模板作为附件下载，避免 .mts 被当作视频。
+/typescript-import-type/*.mts
+  ! Content-Type
+  Content-Type: application/octet-stream
+  Content-Disposition: attachment
+
+/hexo-theme/body-end.njk
+  Content-Type: application/octet-stream
+  Content-Disposition: attachment
+
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
