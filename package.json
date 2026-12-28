@@ -28,7 +28,7 @@
         "highlight.js": "11.12.0",
         "jiti": "2.7.0",
         "katex": "0.19.1",
-        "marked": "18.4.1",
+        "marked": "18.4.4",
         "prettier": "3.10.2",
         "typescript": "npm:@typescript/typescript6@6.0.2",
         "@allurx/tsc": "npm:typescript@7.0.2",
